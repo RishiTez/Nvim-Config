@@ -72,6 +72,7 @@ return {
         }),
         mapping = cmp_mapping,
       })
+      cmp.setup.filetype("TelescopePrompt", { enabled = false })
     end,
   },
   {
@@ -82,6 +83,31 @@ return {
   {
     "folke/noice.nvim",
     dependencies = { "MunifTanjim/nui.nvim" },
-  }
+  },
+  {
+    "nvim-telescope/telescope.nvim",
+    config = function(_, opts)
+      local telescope = require("telescope")
+      local actions = require("telescope.actions")
+      local cr_map = {
+        i = {
+          ["<CR>"] = actions.select_default,
+          ["<NL>"] = actions.select_default,
+        },
+        n = {
+          ["<CR>"] = actions.select_default,
+          ["<NL>"] = actions.select_default,
+        },
+      }
+      opts.defaults = opts.defaults or {}
+      opts.defaults.mappings = vim.tbl_deep_extend("force", opts.defaults.mappings or {}, cr_map)
+      -- also set per-picker in case defaults don't propagate to live_grep
+      opts.pickers = vim.tbl_deep_extend("force", opts.pickers or {}, {
+        live_grep = { mappings = cr_map },
+        current_buffer_fuzzy_find = { mappings = cr_map },
+      })
+      telescope.setup(opts)
+    end,
+  },
 }
 
