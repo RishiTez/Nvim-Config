@@ -1,4 +1,4 @@
-local node_bin = "/Users/rishi/.nvm/versions/node/v23.1.0/bin"
+local node_bin = "/Users/rishi/.nvm/versions/node/v25.2.0/bin"
 vim.env.PATH = node_bin .. ":" .. vim.env.PATH
 vim.g.base46_cache = vim.fn.stdpath "data" .. "/base46/"
 vim.g.mapleader = " "
